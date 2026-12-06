@@ -74,7 +74,7 @@ export const ArticleParamsForm = ({
             onChange={(option) => updateDraft('fontFamilyOption', option)}
           />
           <RadioGroup
-            name="fontSize"
+            name="radio"
             title="Размер шрифта"
             options={fontSizeOptions}
             selected={draft.fontSizeOption}
