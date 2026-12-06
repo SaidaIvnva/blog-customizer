@@ -9,26 +9,28 @@ export type OnClick = () => void;
 type ArrowButtonProps = {
   isOpen: boolean;
   onClick: OnClick;
+  controls?: string;
 };
 
 export const ArrowButton = ({
   isOpen,
   onClick,
+  controls,
 }: ArrowButtonProps): React.JSX.Element => {
   return (
-    /* Не забываем указаывать role и aria-label атрибуты для интерактивных элементов */
-    <div
-      role="button"
+    <button
+      type="button"
       aria-label="Открыть/Закрыть форму параметров статьи"
-      tabIndex={0}
+      aria-expanded={isOpen}
+      aria-controls={controls}
       className={clsx(styles.container, { [styles.container_open]: isOpen })}
       onClick={onClick}
     >
       <img
         src={arrow}
-        alt="иконка стрелочки"
+        alt=""
         className={clsx(styles.arrow, { [styles.arrow_open]: isOpen })}
       />
-    </div>
+    </button>
   );
 };
