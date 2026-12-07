@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { Select } from './Select';
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '../story-types';
 
 const meta: Meta<typeof Select> = {
   component: Select,

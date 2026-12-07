@@ -1,4 +1,4 @@
-import type { Decorator } from '@storybook/react';
+import type { Decorator } from '../story-types';
 
 import styles from './StoryDecorator.module.scss';
 
