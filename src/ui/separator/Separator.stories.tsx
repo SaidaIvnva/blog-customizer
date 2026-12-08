@@ -1,6 +1,6 @@
 import { Separator } from './Separator';
 
-import type { Meta, StoryObj } from '../story-types';
+import type { Meta, StoryObj } from '@storybook/react';
 
 const meta: Meta<typeof Separator> = {
   component: Separator,

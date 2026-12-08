@@ -23,10 +23,10 @@ export const Option = (props: OptionProps): React.JSX.Element => {
 
   const handleChange = (): void => onChange?.(option);
 
-  useEnterSubmit({ optionRef, onChange, option });
+  useEnterSubmit({ onChange, option });
 
   const inputId = `${groupName}_radio_item_with_value__${value}`;
-  const isChecked = value === selected.value;
+  const isChecked = value === selected.title;
 
   return (
     <div
@@ -43,7 +43,6 @@ export const Option = (props: OptionProps): React.JSX.Element => {
         name={groupName}
         id={inputId}
         value={value}
-        checked={isChecked}
         onChange={handleChange}
         tabIndex={-1}
       />

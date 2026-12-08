@@ -1,15 +1,9 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { checker } from 'vite-plugin-checker';
+import readableClassnames from 'vite-plugin-readable-classnames';
 import sassDts from 'vite-plugin-sass-dts';
 import tsconfigPaths from 'vite-tsconfig-paths';
-
-import type { SassPreprocessorOptions } from 'vite';
-
-// vite-plugin-sass-dts uses this option to select the modern Sass API.
-const scssOptions: SassPreprocessorOptions & { api: 'modern-compiler' } = {
-  api: 'modern-compiler',
-};
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -18,6 +12,7 @@ export default defineConfig({
       typescript: true,
     }),
     react(),
+    readableClassnames(),
     sassDts({
       enabledMode: ['development'],
       esmExport: true,
@@ -26,12 +21,11 @@ export default defineConfig({
   ],
   base: '',
   css: {
-    modules: {
-      // Keep the module suffix in class names used by the starter kit's tests.
-      generateScopedName: '[name]__[local]_[hash:base64:5]',
-    },
     preprocessorOptions: {
-      scss: scssOptions,
+      scss: {
+        // @ts-expect-error api is a valid sass option but not in Vite's types yet
+        api: 'modern-compiler',
+      },
     },
   },
   server: {

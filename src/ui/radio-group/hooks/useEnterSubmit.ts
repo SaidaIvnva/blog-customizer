@@ -1,19 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
-import type { RefObject } from 'react';
 import type { OptionType } from 'src/constants/articleProps';
 
 type UseEnterSubmit = {
-  optionRef: RefObject<HTMLDivElement | null>;
   onChange?: (option: OptionType) => void;
   option: OptionType;
 };
 
-export const useEnterSubmit = ({
-  optionRef,
-  onChange,
-  option,
-}: UseEnterSubmit): void => {
+export const useEnterSubmit = ({ onChange, option }: UseEnterSubmit): void => {
+  const optionRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const optionHtml = optionRef.current;
 
@@ -21,15 +17,16 @@ export const useEnterSubmit = ({
 
     const handleEnterKeyDown = (event: KeyboardEvent): void => {
       if (document.activeElement === optionHtml && event.key === 'Enter') {
-        event.preventDefault();
         onChange?.(option);
       }
     };
 
     optionHtml.addEventListener('keydown', handleEnterKeyDown);
 
-    return (): void => {
+    // не забываем удалять листенеры, при размонтировании компонента
+    // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
+    return () => {
       optionHtml.removeEventListener('keydown', handleEnterKeyDown);
     };
-  }, [onChange, option, optionRef]);
+  }, [onChange, option]);
 };

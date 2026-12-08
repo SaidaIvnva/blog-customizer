@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { RadioGroup } from './RadioGroup';
 
-import type { Meta, StoryObj } from '../story-types';
+import type { Meta, StoryObj } from '@storybook/react';
 
 const meta: Meta<typeof RadioGroup> = {
   component: RadioGroup,
