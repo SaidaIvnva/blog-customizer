@@ -16,7 +16,7 @@ export const useOutsideClickClose = ({
   onChange,
 }: UseOutsideClickClose): void => {
   useEffect(() => {
-    const handleClick = (event: MouseEvent): void => {
+    const handlePointerDown = (event: PointerEvent): void => {
       const { target } = event;
       if (target instanceof Node && !rootRef.current?.contains(target)) {
         isOpen && onClose?.();
@@ -28,10 +28,10 @@ export const useOutsideClickClose = ({
       return;
     }
 
-    window.addEventListener('mousedown', handleClick);
+    window.addEventListener('pointerdown', handlePointerDown);
 
     return (): void => {
-      window.removeEventListener('mousedown', handleClick);
+      window.removeEventListener('pointerdown', handlePointerDown);
     };
-  }, [onClose, onChange, isOpen]);
+  }, [onClose, onChange, isOpen, rootRef]);
 };

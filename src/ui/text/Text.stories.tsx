@@ -1,6 +1,6 @@
 import { Text } from './Text';
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '../story-types';
 
 const meta: Meta<typeof Text> = {
   component: Text,

@@ -1,20 +1,24 @@
 .article {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	row-gap: 24px;
-	max-width: var(--container-width, auto);
-	margin: 0 auto;
-	padding: 72px 0 144px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 24px;
+  padding: 72px 0 144px;
+}
+
+.article > * {
+  max-width: min(100%, var(--container-width, 100%));
 }
 
 .titleDescription {
-	max-width: 550px;
+  max-width: min(100%, 550px);
 }
 
 .image {
-	width: 100%;
-	height: auto;
-	margin-top: 26px;
+  width: 100%;
+  max-width: var(--article-photo-max-width, 100%);
+  height: min(1000px, 62.5vw);
+  margin-top: 26px;
+  object-fit: cover;
 }
